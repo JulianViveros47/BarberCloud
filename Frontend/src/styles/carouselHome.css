@@ -1,0 +1,70 @@
+/* CarouselHome: ocupa ancho completo debajo de la navbar */
+.carousel-home {
+  width: 100%;
+  overflow: hidden;
+  display: block;
+  background: #000; /* fondo mientras cargan las imágenes */
+  position: relative; /* hacer que los dots se posicionen respecto al carousel */
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.7s ease;
+  width: 100%;
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 50vh;
+  max-height: 800px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+  overflow: hidden; /* Para asegurar que la imagen no desborde */
+}
+
+.carousel-slide img {
+  width: 100%; /* Ocupar todo el ancho disponible */
+  height: 100%;
+  object-fit: cover; /* Cubrir todo el espacio disponible */
+  display: block;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 18px;
+  display: flex;
+  gap: 8px;
+  z-index: 1100;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  cursor: pointer;
+}
+
+.dot.active { background: rgba(255,255,255,0.95); }
+
+/* Ajustes responsivos: adaptar alturas para diferentes tamaños de pantalla */
+@media (max-width: 1024px) {
+  .carousel-slide {
+    height: 45vh;
+    max-height: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel-slide {
+    height: 40vh;
+
+  }
+  
+ 
+}

@@ -1,0 +1,275 @@
+/* Navbar limpio y responsivo
+   - logo totalmente a la izquierda
+   - texto de marca a la derecha del logo
+   - items centrados horizontalmente
+   - menú hamburguesa en móvil
+*/
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: #F6EEDB;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  z-index: 1000;
+  padding-left: 0; /* logo flush to the viewport left */
+  padding-right: 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* Sección izquierda: logo + marca */
+.navbar-logo-section {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 64px; /* zona del logo más compacta */
+  padding-left: 0;
+  padding-right: 8px;
+  gap: 10px;
+}
+
+.navbar-logo {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  .navbar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto; /* dejar que el contenido determine el ancho */
+    gap: 8px;
+    padding-left: 6px;
+  }
+  .lang-select {
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 35, 0.08);
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: #0f1723;
+    margin: 0;
+    cursor: pointer;
+    box-shadow: 0 1px 4px rgba(15,23,35,0.04);
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+  }
+  .lang-select:focus { outline: 2px solid rgba(15,23,35,0.06); }
+  border: none;
+  margin-left: 20px;
+}
+
+.brand-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #0f1723;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Sección central: items (ocupa espacio flexible y los centra) */
+.navbar-items-section {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* items centrados horizontalmente */
+  flex: 1 1 auto; /* ocupa el espacio disponible entre logo y botón */
+  height: 56px;
+}
+
+/* Controles a la derecha: selector de idioma + hamburguesa */
+.navbar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: auto;
+  gap: 10px;
+  padding-left: 6px;
+}
+
+/* Estilos base del selector de idioma */
+.lang-select {
+  background: transparent;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-family: 'Playfair Display', serif;
+  cursor: pointer;
+}
+
+/* Selector de idioma en desktop */
+.lang-select.desktop {
+  margin-right: 10px;
+  width: 120px;
+}
+
+/* Botón Iniciar Sesión (base) */
+.btn-login {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 2px solid rgba(0, 0, 0, 0.08);
+  background: transparent;
+  color: #080707;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  display: none; /* visible solo en desktop */
+}
+
+/* Selector de idioma en menú móvil */
+.mobile-lang {
+  display: none;
+  width: 100%;
+  padding: 15px 0;
+  text-align: center;
+}
+
+/* Por defecto ocultar el login móvil; se mostrará solo en móvil */
+.mobile-login { display: none; }
+
+.mobile-lang .lang-select {
+  width: 180px;
+  margin-right: 20px;
+}
+
+.navbar-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+
+.navbar-items .nav-item a {
+  text-decoration: none;
+  color: #0f1723;
+  font-size: 1rem;
+}
+
+/* Botón hamburguesa a la derecha (oculto en desktop) */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin-left: 12px;
+}
+
+.hamburger-box {
+  width: 24px;
+  height: 16px;
+  display: inline-block;
+  position: relative;
+}
+
+.hamburger-inner,
+.hamburger-inner::before,
+.hamburger-inner::after {
+  width: 24px;
+  height: 2px;
+  background-color: #0f1723;
+  border-radius: 4px;
+  position: absolute;
+  left: 0;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+
+.hamburger-inner { top: 7px; }
+.hamburger-inner::before { content: ''; top: -6px; }
+.hamburger-inner::after { content: ''; top: 6px; }
+
+.hamburger.is-active .hamburger-inner { transform: rotate(45deg); }
+.hamburger.is-active .hamburger-inner::before { transform: rotate(90deg) translateX(-1px); top: 0; }
+.hamburger.is-active .hamburger-inner::after { transform: rotate(90deg) translateX(-1px); opacity: 0; }
+
+/* Responsive: mostrar hamburguesa y colapsar menu en móvil */
+/* Mostrar selector en desktop */
+@media (min-width: 769px) {
+  .lang-select.desktop {
+    display: block;
+  }
+  /* Mostrar el botón de login en desktop */
+  .btn-login { display: inline-block; }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding-left: 8px; /* dejar un poco de espacio en móvil */
+  }
+
+  .navbar-logo-section { height: 56px; padding-left: 8px; }
+  .navbar-logo-section { width: auto; }
+
+  .navbar-items-section {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #F6EEDB;
+    display: none; /* se mostrará cuando se abra */
+    padding: 10px 0;
+  }
+
+  .navbar-items-section.open { display: flex; justify-content: center; }
+  .navbar-items-section.open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #F6EEDB; /* fondo al abrir */
+    box-shadow: 0 8px 24px rgba(15, 23, 35, 0.08);
+    z-index: 1001; /* por encima de la navbar fija */
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 12px 0; /* permitir que el contenido determine la altura */
+    height: auto; /* altura automática para mostrar correctamente .mobile-lang */
+  }
+  .navbar-items { flex-direction: column; gap: 10px; }
+  .hamburger { display: inline-block; }
+  .navbar-controls { width: auto; gap: 8px; padding-right: 8px; margin-left: auto; }
+  
+  /* En móvil: ocultar selector desktop y mostrar en menú */
+  .lang-select.desktop { display: none; }
+  .btn-login { display: none; }
+  
+  .mobile-lang {
+    display: flex;
+    justify-content: center;
+    padding: 15px 0;
+    order: 999;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .mobile-login {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+    order: 1000;
+    width: 100%;
+  }
+  .mobile-login .mobile-login-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: transparent;
+    color: #080707;
+    cursor: pointer;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+  }
+}
+
+/* Compensar altura para que el contenido no quede tapado */
+.app { padding-top: 72px; }

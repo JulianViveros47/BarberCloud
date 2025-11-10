@@ -1,0 +1,157 @@
+.loginbarberia-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 6rem;
+  z-index: 999;
+}
+
+.loginbarberia-container {
+  background: linear-gradient(to bottom, #F6EEDB 0%, #fff 90%);
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 1100px;
+  max-height: 90vh; /* 🔹 Limita altura para scroll */
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.3s ease-in-out;
+  overflow-y: auto; /* 🔹 Scroll vertical si excede altura */
+}
+
+/* Scroll estilizado opcional */
+.loginbarberia-container::-webkit-scrollbar {
+  width: 8px;
+}
+.loginbarberia-container::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+.loginbarberia-container::-webkit-scrollbar-track {
+  background-color: rgba(0,0,0,0.05);
+}
+
+.loginbarberia-title {
+  text-align: center;
+  font-size: 1.8rem;
+  color: #222;
+  margin-bottom: 2rem;
+  margin-top: 0rem;
+  font-weight: 700;
+}
+
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.loginbarberia-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Filas de 3 campos */
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="tel"],
+input[type="file"],
+input[type="color"] {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1.8px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+input:focus {
+  border-color: #222;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  display: block;
+  color: #444;
+}
+
+.file-input, .color-input {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🔹 Nueva fila para el botón */
+.form-row-button {
+  display: flex;
+  justify-content: center;
+}
+
+.loginbarberia-btn {
+  width: 100%;
+  max-width: 300px;
+  background-color: #222;
+  color: white;
+  font-weight: bold;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.loginbarberia-btn:hover {
+  background-color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loginbarberia-container {
+    width: 90%;
+    padding: 1.5rem;
+    max-height: 80vh; /* 🔹 altura menor para móviles */
+  }
+
+  .form-row {
+    grid-template-columns: 1fr; /* columna única en móviles */
+  }
+
+  .form-row-button {
+    justify-content: center;
+  }
+
+  .loginbarberia-btn {
+    max-width: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

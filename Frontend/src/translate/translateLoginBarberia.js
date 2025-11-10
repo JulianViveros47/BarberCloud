@@ -1,0 +1,36 @@
+const translateLoginBarberia = {
+  es: {
+    title: "Registro de Barbería",
+    firstName: "Primer nombre del dueño",
+    secondName: "Segundo nombre del dueño",
+    thirdName: "Nombre de la barbería",
+    department: "Departamento",
+    city: "Ciudad",
+    town: "Dirección",
+    logo: "Logo de la barbería",
+    primaryColor: "Color principal",
+    secondaryColor: "Color secundario",
+    phone: "Teléfono",
+    email: "Correo electrónico",
+    password: "Contraseña",
+    register: "Registrar",
+  },
+  en: {
+    title: "Barbershop Registration",
+    firstName: "Owner's first name",
+    secondName: "Owner's middle name",
+    thirdName: "Barbershop name",
+    department: "Department",
+    city: "City",
+    town: "Address",
+    logo: "Barbershop logo",
+    primaryColor: "Primary color",
+    secondaryColor: "Secondary color",
+    phone: "Phone",
+    email: "Email",
+    password: "Password",
+    register: "Register",
+  },
+};
+
+export default translateLoginBarberia;
